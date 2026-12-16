@@ -1,0 +1,95 @@
+erDiagram
+
+    USERS ||--o{ ACCESS_RECORDS : has
+    APPLICATIONS ||--o{ ACCESS_RECORDS : provides
+
+    USERS ||--o{ REVOCATION_REQUESTS : submits
+    ACCESS_RECORDS ||--o{ REVOCATION_REQUESTS : targets
+
+    REVOCATION_REQUESTS ||--o{ APPROVAL_DETAILS : requires
+    USERS ||--o{ APPROVAL_DETAILS : approves
+
+    REVOCATION_REQUESTS ||--o| REVOCATION_LOGS : generates
+
+    USERS ||--o{ NOTIFICATIONS : receives
+    REVOCATION_REQUESTS ||--o{ NOTIFICATIONS : triggers
+
+    USERS ||--o{ AUDIT_LOGS : performs
+    REVOCATION_REQUESTS ||--o{ AUDIT_LOGS : records
+
+    USERS {
+        ObjectId _id PK
+        string name
+        string email UK
+        string password
+        string role
+        string department
+        boolean status
+        date createdAt
+    }
+
+    APPLICATIONS {
+        ObjectId _id PK
+        string appName
+        string description
+        string owner
+        boolean status
+        date createdAt
+    }
+
+    ACCESS_RECORDS {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId applicationId FK
+        string accessType
+        date grantedAt
+        date expiryDate
+        string status
+    }
+
+    REVOCATION_REQUESTS {
+        ObjectId _id PK
+        string requestId UK
+        ObjectId userId FK
+        ObjectId accessId FK
+        string reason
+        string priority
+        string status
+        date requestedAt
+        date completedAt
+    }
+
+    APPROVAL_DETAILS {
+        ObjectId _id PK
+        ObjectId requestId FK
+        ObjectId approverId FK
+        string decision
+        string comments
+        date decisionDate
+    }
+
+    REVOCATION_LOGS {
+        ObjectId _id PK
+        ObjectId requestId FK
+        string revokedAccess
+        string result
+        date revokedAt
+    }
+
+    NOTIFICATIONS {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId requestId FK
+        string message
+        boolean isRead
+        date createdAt
+    }
+
+    AUDIT_LOGS {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId requestId FK
+        string action
+        string description
+        date timestamp
+    }
