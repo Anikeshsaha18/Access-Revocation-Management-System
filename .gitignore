@@ -1,0 +1,30 @@
+
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build and cache
+**/dist/
+**/.vite/
+node_modules/
+
+# Environment secrets
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Generated files
+**/dist/
+**/.vite/
+node_modules/
+
+**/dist/
+**/.vite/
+node_modules/
