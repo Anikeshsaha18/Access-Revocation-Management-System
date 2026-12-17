@@ -28,3 +28,7 @@ node_modules/
 **/dist/
 **/.vite/
 node_modules/
+
+# Frontend generated files
+access-revocation-system/frontend/node_modules/
+access-revocation-system/frontend/dist/
